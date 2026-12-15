@@ -70,8 +70,6 @@ A app consulta o último Release deste repositório através da API do GitHub. P
    - Corrigido o alinhamento automático em folhas A4
    - Novo botão para partilhar o PDF diretamente
 
-   ![Pré-visualização](https://raw.githubusercontent.com/adilson889/ScannerPDF/main/img/preview.png)
-
    ### Notas técnicas
 
    - Motor C++ atualizado
