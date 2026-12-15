@@ -1,3 +1,9 @@
+
+<p align="center">
+  <img src="img/IMG_20261215_222302.jpg" alt="ScannerPDF" width="300">
+</p>
+
+
 # ScannerPDF
 
 App Android que transforma fotos de documentos em PDF: deteta a folha, endireita e limpa a imagem com um motor em C++, e junta as páginas num só PDF pronto a partilhar.
