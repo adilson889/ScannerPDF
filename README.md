@@ -11,7 +11,7 @@ App Android que transforma fotos de documentos em PDF: deteta a folha, endireita
 - **Várias páginas num só PDF**: cada página guardada é acrescentada ao PDF ativo.
 - **Os meus PDFs**: gaveta com miniaturas, para abrir, partilhar, renomear, apagar ou continuar a adicionar páginas.
 - **Fotos da galeria ou da câmara.**
-- **Atualizações dentro da app**: avisa quando há versão nova, descarrega e instala.
+- **Atualizações dentro da app**: avisa quando há versão nova e mostra as novidades em Markdown (com imagens) antes de abrir o descarregamento no navegador.
 - Interface borda a borda, com os ícones desenhados em código (sem imagens).
 
 ## Como se usa
@@ -35,8 +35,8 @@ main/
 │   ├── PdfWriter.java                 # escrita do PDF
 │   ├── PdfProvider.java               # partilha segura dos ficheiros
 │   ├── Icone.java                     # ícones desenhados em código
-│   ├── Atualizador.java               # verificação e instalação de atualizações
-│   └── InstaladorReceiver.java        # resultado da instalação
+│   ├── Atualizador.java               # verificação de atualizações e sheet de novidades
+│   └── VerificadorJob.java            # verificação em segundo plano
 └── res/
 ```
 
@@ -47,24 +47,36 @@ main/
 
 ## Publicar uma atualização
 
-A app lê o último Release deste repositório. Para lançar uma versão nova:
+A app consulta o último Release deste repositório através da API do GitHub. Para lançar uma versão nova, anexa **três ficheiros** ao Release:
 
-1. Aumenta o `versionCode` (e o `versionName`) da app.
-2. Compila o APK **assinado com a mesma chave** das versões anteriores.
-3. Cria um Release e sobe o APK e um `versao.json`:
+1. **`versao.txt`** — só o `versionCode`, numa linha:
 
-```json
-{
-  "versionCode": 2,
-  "versionName": "1.1",
-  "apk": "https://github.com/adilson889/ScannerPDF/releases/download/v1.1/scannerpdf.apk",
-  "notas": "O que mudou nesta versão"
-}
-```
+   ```
+   2
+   ```
 
-Se não houver `versao.json`, a app usa o próprio Release: a tag `v1.1` dá `versionCode` 11 (os dígitos juntos), o primeiro `.apk` anexado é o ficheiro a descarregar e o texto do Release serve de notas.
+2. **`notas.md`** — descrição em Markdown. Suporta títulos (`#`, `##`, `###`), negrito, itálico, código inline, listas, links e imagens (`![alt](url)`):
 
-Na primeira atualização, o Android pede para permitir a instalação de apps desta fonte.
+   ```markdown
+   ## Novidades
+
+   - **Digitalização mais rápida** em ambientes com pouca luz
+   - Corrigido o alinhamento automático em folhas A4
+   - Novo botão para partilhar o PDF diretamente
+
+   ![Pré-visualização](https://raw.githubusercontent.com/adilson889/ScannerPDF/main/img/preview.png)
+
+   ### Notas técnicas
+
+   - Motor C++ atualizado
+   - Tamanho do APK reduzido
+   ```
+
+3. **`scannerpdf.apk`** — o APK assinado com a mesma chave das versões anteriores, com o `versionCode` correspondente.
+
+O `versionCode` do `versao.txt` é a única fonte de verdade: se for maior que o da app instalada, aparece a folha de atualização. A tag do Release é usada apenas como texto (`versionName`). O botão **Atualizar** abre o link do APK no navegador do sistema; o utilizador descarrega e instala manualmente, sem precisar de permissões especiais.
+
+As imagens do `notas.md` são comprimidas para 1080 px antes de serem guardadas em cache, e a cache é limpa após o clique em **Atualizar**.
 
 ## Autor
 
